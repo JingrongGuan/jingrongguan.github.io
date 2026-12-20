@@ -8,8 +8,14 @@
   if (param === 'light' || param === 'dark') theme = param;
   if (history.state?.appearance) theme=history.state.appearance;
   root.dataset.theme = theme;
+  const local = location.protocol === 'file:';
   document.addEventListener('DOMContentLoaded', () => {
     const $ = id => document.getElementById(id);
+    // The pages link to clean addresses ("research", "./"), which GitHub Pages serves; on disk, point them at the files.
+    if (local) document.querySelectorAll('a[href]').forEach(a => {
+      const raw = a.getAttribute('href'), m = raw.match(/^(\.\/|[a-z0-9-]+)(#.*)?$/);
+      if (m) a.setAttribute('href', (m[1] === './' ? 'index' : m[1]) + '.html' + (m[2] || ''));
+    });
     const themeButton = $('theme');
     function applyMode(mode) {
       root.dataset.theme = mode;
@@ -18,11 +24,12 @@
       themeButton.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
       try { localStorage.setItem(themeKey, mode); } catch {}
       try { history.replaceState({appearance:mode},''); } catch {}
-      // Some browsers scope file storage to each individual document.
-      document.querySelectorAll('a[href]').forEach(a => {
+      // Opened from disk only: some browsers scope file storage to each document, so the choice rides along in the link.
+      if (local) document.querySelectorAll('a[href]').forEach(a => {
         const raw = a.getAttribute('href');
-        if (!/^[a-z0-9-]+\.html(?:\?|$)/.test(raw)) return;
-        a.setAttribute('href', raw.split('?')[0] + '?theme=' + mode);
+        if (!/^[a-z0-9-]+\.html(?:\?|#|$)/.test(raw)) return;
+        const [base, hash = ''] = raw.split('#');
+        a.setAttribute('href', base.split('?')[0] + '?theme=' + mode + (hash ? '#' + hash : ''));
       });
     }
     applyMode(theme);
