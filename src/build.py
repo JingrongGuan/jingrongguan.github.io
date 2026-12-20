@@ -138,11 +138,12 @@ def page(slug, label, active, body, side=False, cite=False, geom=False, note=Fal
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://jingrongguan.goatcounter.com; font-src 'self'; connect-src https://jingrongguan.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>{title}</title>
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script src="assets/site.js"></script>
+<script data-goatcounter="https://jingrongguan.goatcounter.com/count" async src="assets/goatcounter.js"></script>
 <link rel="stylesheet" href="assets/site.css">
 {'<script defer src="assets/explainer.js"></script>' if geom else ''}{'<script defer src="assets/results.js"></script>' if slug == 'paper' else ''}
 </head>

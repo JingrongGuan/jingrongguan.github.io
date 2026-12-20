@@ -189,7 +189,7 @@ const chrome=process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Applicat
     const expected=files.map(f=>path.join(site,f)).filter(f=>!f.endsWith('404.html'));
     assert(expected.every(f=>local.has(f)),'Orphaned page');
     for(const resource of fs.readdirSync(path.join(site,'assets'))) {
-      assert(['doodles.png','favicon.ico','apple-touch-icon.png','portrait.jpg','explainer.js','results.js','site.js','site.css','guan2026online.bib','great-vibes.woff2','great-vibes-OFL.txt','tex-math-italic.woff2','tex-main.woff2','tex-cal.woff2','tex-ams.woff2','tex-fonts-LICENSE.txt','cohort-2026.jpg','gallery'].includes(resource),'Unexpected asset '+resource);
+      assert(['doodles.png','favicon.ico','apple-touch-icon.png','portrait.jpg','explainer.js','results.js','site.js','site.css','guan2026online.bib','great-vibes.woff2','great-vibes-OFL.txt','tex-math-italic.woff2','tex-main.woff2','tex-cal.woff2','tex-ams.woff2','goatcounter.js','tex-fonts-LICENSE.txt','cohort-2026.jpg','gallery'].includes(resource),'Unexpected asset '+resource);
     }
     assert.equal(attempts.size,0,[...attempts].join(', '));assert.equal(errors.size,0,[...errors].slice(0,8).join('\n'));
     console.log('OK: offline, links, layout, menu, theme, dialogs, BibTeX payload, one-figure illustration, hover thumbnail, photo gallery, 404. Zero network attempts.');
