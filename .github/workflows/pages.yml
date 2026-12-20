@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Install Pillow (reads photo sizes)
+        run: pip install pillow==13.0.0
       - name: Build the pages
         run: python -B src/build.py
       - name: Check that every page is there
