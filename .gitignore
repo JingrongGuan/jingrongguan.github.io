@@ -1,0 +1,12 @@
+# Made by src/build.py (on GitHub, by the workflow), not kept in the repository
+site/*.html
+site/uploads/
+site/assets/favicon.ico
+site/assets/apple-touch-icon.png
+site/assets/portrait.jpg
+site/assets/doodles.png
+site/assets/guan2026online.bib
+# The notes are kept out of the public repository
+src/notes.py
+__pycache__/
+.DS_Store

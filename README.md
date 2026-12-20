@@ -1,5 +1,12 @@
 # jingrongguan.github.io
 
-Personal academic website of Jingrong Guan: https://jingrongguan.github.io
+Source of my personal website, https://jingrongguan.github.io.
 
-Static files only (HTML, CSS, JavaScript); the pages are generated from a private build script.
+- `src/build.py` writes every page into `site/` (no packages needed beyond Python 3.13).
+- `site/assets/` holds the hand-made parts: styles, scripts (including the animation on the paper page), fonts and photos.
+- `inputs/` holds the portrait, icons, doodles and CV that the build copies into the site.
+- `review/check.cjs` checks the built site in Chrome; `review/sim/` holds the simulations behind the plots on the paper page.
+
+On every push to `main`, the workflow in `.github/workflows/pages.yml` builds the site and publishes it with GitHub Pages.
+
+To preview locally: `python3 src/build.py`, then open `site/index.html`.
