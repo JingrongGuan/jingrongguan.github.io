@@ -169,6 +169,9 @@ def page(slug, label, active, body, side=False, cite=False, geom=False, note=Fal
     # site.js adds .html back when the files are opened from disk (file://), so the local preview still works.
     html = re.sub(r'href="index\.html(#[^"]*)?"', lambda m: 'href="./' + (m.group(1) or '') + '"', html)
     html = re.sub(r'href="([a-z0-9-]+)\.html(#[^"]*)?"', lambda m: 'href="' + m.group(1) + (m.group(2) or '') + '"', html)
+    # A version tag on scripts and styles: browsers keep these for a while, so a changed file gets a new address.
+    import hashlib
+    html = re.sub(r'(src|href)="assets/([a-z-]+\.(?:css|js))"', lambda m: f'{m.group(1)}="assets/{m.group(2)}?v=' + hashlib.sha256((ASSETS/m.group(2)).read_bytes()).hexdigest()[:8] + '"', html)
     (SITE/(slug+'.html')).write_text(html,encoding='utf-8')
 
 def tools():
