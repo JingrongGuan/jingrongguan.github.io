@@ -121,12 +121,12 @@ const chrome=process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Applicat
     assert.match(await page.textContent('.plotfig >> nth=0'),/slope −1\/8/);const e1=await page.textContent('.plot-read >> nth=0');await page.click('.c-pick [data-c="5"]');assert.equal(await page.getAttribute('.c-pick [data-c="5"]','aria-pressed'),'true');assert.equal(await page.inputValue('.c-range'),'2');assert.notEqual(await page.textContent('.plot-read >> nth=0'),e1,'c changes the curves');await page.click('.c-pick [data-c="1"]');
     await go('misc');
     assert.equal(await page.locator('.g-place').count(),9);
-    assert.deepEqual(await page.$$eval('.g-place h3',hs=>hs.map(x=>x.textContent)),['Atlanta','Berkeley','Chicago','Dalian','Evanston','Lake Geneva','Liangshan','Shanghai','Other places']);
+    assert.deepEqual(await page.$$eval('.g-place h3',hs=>hs.map(x=>x.textContent)),['Atlanta','Berkeley','Chicago','Dalian','Evanston','Lake Geneva','Madison','Shanghai','Other places']);
     assert.equal(await page.locator('.atlas-list a').count(),9);
     assert.equal(await page.textContent('.atlas h2'),'Photo Gallery');assert.equal(await page.locator('.g-head').count(),0);
     const mark=()=>page.evaluate(()=>getComputedStyle(document.querySelector('.atlas-list a .atlas-mark')).opacity);
     assert.equal(await mark(),'0');await page.hover('.atlas-list a >> nth=0');await page.waitForTimeout(800);assert.equal(await mark(),'1','Signature watermark on hover');
-    await page.mouse.move(5,5);assert.equal(await page.locator('.g-slide').count(),65);assert.match(await page.getAttribute('#place-atlanta .g-slide >> nth=0','href'),/#photo-9$/,'Slideshow opens with the ranked best photo');
+    await page.mouse.move(5,5);assert.equal(await page.locator('.g-slide').count(),61);assert.match(await page.getAttribute('#place-atlanta .g-slide >> nth=0','href'),/#photo-9$/,'Slideshow opens with the ranked best photo');
     assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector('.atlas-list a .atlas-mark')).fontFamily.includes('Great Vibes')),true);
     const berkeley=page.locator('#place-berkeley');await berkeley.scrollIntoViewIfNeeded();await page.waitForTimeout(800);
         const atOf=id=>page.evaluate(i=>document.querySelector('#place-'+i+' .g-show').dataset.at,id);
@@ -142,7 +142,7 @@ const chrome=process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Applicat
     const bunnyRise=()=>page.evaluate(()=>{const b=document.querySelector('#place-chicago .g-bunny').getBoundingClientRect(),t=document.querySelector('#place-chicago .g-stage').getBoundingClientRect();return t.top-b.top;});
     await page.locator('#place-chicago').scrollIntoViewIfNeeded();await page.mouse.move(5,5);await page.waitForTimeout(700);const low=await bunnyRise();
     await page.hover('#place-chicago .g-stage');await page.waitForTimeout(700);assert((await bunnyRise())>low+20,'Rabbit rises on hover');
-    assert.equal(await page.locator('.g-mark').count(),0,'No script watermark on the photos');    assert.equal(await page.locator('.g-dog').count(),9);assert.deepEqual(await page.$$eval('.g-bunny',x=>x.map(e=>e.closest('.g-place').id)),['place-chicago','place-evanston','place-lake-geneva','place-other']);
+    assert.equal(await page.locator('.g-mark').count(),0,'No script watermark on the photos');    assert.equal(await page.locator('.g-dog').count(),9);assert.deepEqual(await page.$$eval('.g-bunny',x=>x.map(e=>e.closest('.g-place').id)),['place-chicago','place-evanston','place-lake-geneva','place-madison','place-other']);
     await page.click('#place-chicago .g-all');await present('.pl-grid >> nth=0');
     assert.match(await page.textContent('main h1'),/Chicago/);assert.equal(await page.locator('.pl-grid .photo').count(),7);
     await page.click('#photo-7');await present('#lightbox');
@@ -150,7 +150,7 @@ const chrome=process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Applicat
     assert(await page.evaluate(()=>document.querySelector('#lb-view img').naturalWidth>0),'Real photo loads in the viewer');
     await page.keyboard.press('ArrowRight');assert.match(await page.textContent('#lb-count'),/Photo 1 of 7/);
     await page.keyboard.press('Escape');assert(!await page.isVisible('#lightbox'));
-    await go('gallery-other');await page.click('.pl-grid .photo >> nth=0');assert.match(await page.textContent('#lb-place'),/Changbai Mountain, Jilin, China/);assert.equal(await page.textContent('#lb-date'),'');assert.deepEqual(await page.$$eval('.pl-date',x=>x.map(e=>e.firstChild.textContent)),['Changbai Mountain','Madison','Milwaukee','San Francisco','Weihai']);assert.equal(await page.locator('text=Date to be added').count(),0);assert.equal(await page.locator('#lb-caption').count(),0);await page.keyboard.press('Escape');
+    await go('gallery-other');await page.click('.pl-grid .photo >> nth=0');assert.match(await page.textContent('#lb-place'),/Changbai Mountain, Jilin, China/);assert.equal(await page.textContent('#lb-date'),'');assert.deepEqual(await page.$$eval('.pl-date',x=>x.map(e=>e.firstChild.textContent)),['Changbai Mountain','Liangshan','Milwaukee','San Francisco','Weihai']);assert.equal(await page.locator('text=Date to be added').count(),0);assert.equal(await page.locator('#lb-caption').count(),0);await page.keyboard.press('Escape');
     await go('research');assert.equal(await page.locator('.authors a').count(),3);assert.equal(await page.getAttribute('.paper-tools a:has-text("DOI")','href'),'https://doi.org/10.48550/arXiv.2610.33419');assert.equal(await page.locator('.back-top').count(),0);
     await go('misc');
     await page.evaluate(()=>scrollTo(0,0));await page.waitForTimeout(150);assert(!await page.evaluate(()=>document.querySelector('.float-top').classList.contains('show')));

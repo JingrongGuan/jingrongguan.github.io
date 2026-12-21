@@ -349,7 +349,7 @@ PLACES = sorted([('berkeley','Berkeley','California, USA','tower'),
           ('atlanta','Atlanta','Georgia, USA','city'),
           ('evanston','Evanston','Illinois, USA','shore'),
           ('lake-geneva','Lake Geneva','Wisconsin, USA','lake'),
-          ('liangshan','Liangshan','Sichuan, China','tower'),
+          ('madison','Madison','Wisconsin, USA','dome'),
           ('chicago','Chicago','Illinois, USA','river')], key=lambda place: place[1].lower()) + [('other','Other places','Here and there','dome')]
 # Photos of 'other' also give their own place: ('file.jpg', 'caption', 'YYYY-MM-DD', 'Madison, Wisconsin, USA').
 # Files live in site/assets/gallery/<place>/, made from the folders in ~/Desktop/homepage/gallery as 1800px JPEGs with
@@ -396,14 +396,11 @@ PHOTOS = {
                   ('img_3058.jpg','Rocks and glittering water','2026-12-15'),
                   ('img_3071.jpg','Empty docks in winter light','2026-12-15'),
                   ('img_3073.jpg','The sun setting over the lake','2026-12-15')],
-  # Liangshan: July 2023, as Jingrong gave it. The two Dalian bridge views, the first Shanghai sunset and some Other
-  # places photos carry no date of their own (their file times are copy times), so they show none.
-  'liangshan': [('img_1626.jpg','Terraced fields in a green valley','2023-07'),
-                ('img_2026.jpg','A painted gateway','2023-07'),
-                ('img_2029.jpg','Painted carvings on an old wall','2023-07'),
-                ('img_2554.jpg','White houses on a hillside','2023-07'),
-                ('img_2556.jpg','A bonfire at night','2023-07'),
-                ('e85138cb.jpg','A footbridge of steel tubes','2023-07')],
+  # The two Dalian bridge views, the Shanghai photos and some Other places photos carry no date of their own (their
+  # file times are copy times), so they show none. Liangshan (July 2023, as Jingrong gave it) is now two photos in Other places.
+  'madison': [('img_2259.jpg','The Wisconsin State Capitol from State Street','2026-12-15'),
+              ('4c604d19.jpg','Bascom Hall and the Lincoln statue',''),
+              ('img_2313.jpg','Looking up through an atrium','')],
   'dalian': [('img_4671.jpg','A sika deer among the trees','2024-08-15'),
              ('img_4674.jpg','A deer face to face','2024-08-15'),
              ('6e3c1128.jpg','A sea bridge seen from the hills',''),
@@ -414,21 +411,20 @@ PHOTOS = {
              ('0f841d89.jpg','Lamps along the seafront at sunset',''),
              ('8234a372.jpg','A Ferris wheel by a ship-shaped wall','')],
   'shanghai': [('img_2157.jpg','Sunset behind a tower',''),
-               ('98ac7d3d.jpg','The Bund at night, across the river',''),
-               ('09cc986c.jpg','Tulips below the Oriental Pearl Tower','')],
+               ('shanghai02.jpg','The Bund at dusk, across the river',''),
+               ('shanghai03.jpg','Tulips below the Oriental Pearl Tower','')],
   'other': [('img_3585.jpg','The Golden Gate Bridge on a grey day','2025-09-27','San Francisco, California, USA'),
             ('img_0465.jpg','The Golden Gate Bridge at dusk','2024-01-22','San Francisco, California, USA'),
             ('img_0659.jpg','A lone tree at sunset by Lake Michigan','2026-10-17','Milwaukee, Wisconsin, USA'),
-            ('img_2259.jpg','The Wisconsin State Capitol from State Street','2026-12-15','Madison, Wisconsin, USA'),
-            ('ot-4c604d19.jpg','Bascom Hall and the Lincoln statue','','Madison, Wisconsin, USA'),
-            ('img_2313.jpg','Looking up through an atrium','','Madison, Wisconsin, USA'),
+            ('img_2554.jpg','White houses on a hillside','2023-07','Liangshan, Sichuan, China'),
+            ('img_2029.jpg','Painted carvings on an old wall','2023-07','Liangshan, Sichuan, China'),
             ('img_2855.jpg','Tianchi, the crater lake','','Changbai Mountain, Jilin, China'),
             ('f3ba31cf.jpg','Sunset over the sea','','Weihai, Shandong, China')],
 }
 # The slideshows on Misc show every photo, best first (my pick); a place's own page keeps them in date order.
 # In the gallery the puppy (Jingrong) peeks over every place; the bunny (his girlfriend) only over the places they
 # have been to together.
-TOGETHER = {'chicago', 'evanston', 'lake-geneva', 'other'}
+TOGETHER = {'chicago', 'evanston', 'lake-geneva', 'madison', 'other'}
 RANK = {
   'atlanta': ['atl-1796525645.jpg','atl-1796490300.jpg','atl-1796490174.jpg','atl-1796525138.jpg','atl-1796490816.jpg',
               'atl-1796490562.jpg','atl-1796490743.jpg','atl-1796490365.jpg','atl-1796525383.jpg'],
@@ -437,9 +433,9 @@ RANK = {
   'dalian': ['533e2895.jpg','0627abf2.jpg','60e942da.jpg','img_6362.jpg','0f841d89.jpg','6e3c1128.jpg','img_4674.jpg','8234a372.jpg','img_4671.jpg'],
   'evanston': ['img_1277.jpg','img_1276.jpg','img_0804.jpg','img_9178.jpg','img_1286.jpg','img_1278.jpg','img_1299.jpg','img_1296.jpg','img_1295.jpg'],
   'lake-geneva': ['img_3073.jpg','img_1401.jpg','img_3071.jpg','img_3058.jpg','img_1395.jpg','img_1388.jpg'],
-  'liangshan': ['img_1626.jpg','img_2556.jpg','img_2554.jpg','img_2026.jpg','img_2029.jpg','e85138cb.jpg'],
-  'shanghai': ['98ac7d3d.jpg','09cc986c.jpg','img_2157.jpg'],
-  'other': ['img_2855.jpg','img_0465.jpg','img_2259.jpg','f3ba31cf.jpg','img_0659.jpg','img_3585.jpg','ot-4c604d19.jpg','img_2313.jpg'],
+  'madison': ['img_2259.jpg','4c604d19.jpg','img_2313.jpg'],
+  'shanghai': ['shanghai02.jpg','shanghai03.jpg','img_2157.jpg'],
+  'other': ['img_2855.jpg','img_0465.jpg','img_2554.jpg','f3ba31cf.jpg','img_0659.jpg','img_3585.jpg','img_2029.jpg'],
 }
 MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December']
 
