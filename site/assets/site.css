@@ -790,3 +790,4 @@ sub > .mrm:only-child {font-size:inherit}
 .plot-read .pr-n {flex-basis:100%}
 .plot-read.stack .pr-group {flex-basis:100%}
 .results p .mrm {white-space:nowrap}
+#strip,#strip * {pointer-events:none}   /* the playing figure is redrawn every frame; let the click land on the link */
