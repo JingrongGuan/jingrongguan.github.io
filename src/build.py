@@ -209,14 +209,14 @@ page('research','Research','Research',f'''
  <div class="year-row">
    <div class="year"><h2>2026</h2><span>1 paper</span></div>
    <article class="publication">
-     <div class="paper-head"><h3><a href="paper.html">{TITLE}</a></h3>{tools()}</div>
+     <div class="paper-head"><h3>{TITLE}</h3>{tools()}</div>
      <div class="paper-body">
        <div>
          <p class="authors">{AUTHORS}</p>
          <p class="venue">Preprint</p>
          <p class="abstract">We develop two online estimators of the asymptotic covariance of averaged Riemannian SGD. Both use vector transport to combine information across changing tangent spaces without computing a Riemannian Hessian.</p>
        </div>
-       <a class="visual" href="paper.html" aria-label="Interactive illustration of the method" title="Hover to animate · click for the interactive illustration">
+       <a class="visual" href="paper.html" aria-label="Interactive illustration of the method" title="Click for the interactive illustration">
          <div id="strip" aria-hidden="true"></div>
        </a>
      </div>

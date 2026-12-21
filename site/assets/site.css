@@ -423,7 +423,7 @@ html:has(#lightbox[open]) {overflow:hidden;scrollbar-gutter:auto}   /* no page s
 .divider {padding-inline:14px;color:var(--soft)}
 .lead {font-size:19px;line-height:1.55;margin:20px 0}
 .worked h1,.paper-note h1 {font-size:33px;text-wrap:balance}
-.paper-note h1 {font-size:30px;line-height:1.25}
+.paper-note h1 {font-size:30px;line-height:1.25;text-wrap:wrap}   /* fill each line; no balancing */
 .paper-note .based {font-size:14px;color:var(--muted);margin:10px 0 0}
 .experiment {margin:34px 0 42px}
 .controls {display:flex;align-items:center;gap:14px;margin:22px 0 14px;font-size:15px}
