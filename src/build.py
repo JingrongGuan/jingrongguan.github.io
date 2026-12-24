@@ -13,9 +13,34 @@ SOURCE = PRIVATE / 'inputs' if (PRIVATE / 'inputs').is_dir() else PRIVATE.parent
 SITE = PRIVATE / "site"
 ASSETS = SITE / "assets"
 ASSETS.mkdir(exist_ok=True, parents=True)
-for source, dest in [('favicon-puppy.ico', 'favicon.ico'), ('apple-touch-puppy.png', 'apple-touch-icon.png'), ('jingrong-guan-web.jpg', 'portrait.jpg'),   # the icon: the hand-drawn puppy
-                     ('puppy-and-bunny.png', 'doodles.png')]:
+for source, dest in [('jingrong-guan-web.jpg', 'portrait.jpg'), ('puppy-and-bunny.png', 'doodles.png')]:
     copyfile(SOURCE / source, ASSETS / dest)
+
+# The site icon: the character 景 in two versions (Jingrong's design, 2026-12-24), dark on light for a light system
+# setting and light on dark for a dark one. favicon.svg holds both and switches with prefers-color-scheme; the PNGs
+# carry media attributes for browsers without SVG icons; favicon.ico and the Apple icon use the light version.
+def site_icons():
+    import base64, io
+    from PIL import Image
+    def square(name, pad):
+        im = Image.open(SOURCE / name).convert('RGB')
+        cx, cy, side = 1080, 1090, round(1150 * pad)   # glyph box (505, 526)–(1655, 1655) in the 2160 px originals
+        return im.crop((cx - side // 2, cy - side // 2, cx + side // 2, cy + side // 2))
+    tight = {v: square(f'icon-{v}.png', 1.12) for v in ('light', 'dark')}
+    def png(img, n):
+        b = io.BytesIO(); img.resize((n, n), Image.LANCZOS).save(b, 'PNG'); return b.getvalue()
+    for v, img in tight.items(): (ASSETS / f'favicon-{v}.png').write_bytes(png(img, 64))
+    tight['light'].save(ASSETS / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
+    (ASSETS / 'favicon.ico').chmod(0o644)
+    (ASSETS / 'apple-touch-icon.png').write_bytes(png(square('icon-light.png', 1.45), 180))
+    data = {v: base64.b64encode(png(img, 128)).decode() for v, img in tight.items()}
+    (ASSETS / 'favicon.svg').write_text(f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128">
+<style>.d{{display:none}}@media (prefers-color-scheme: dark){{.l{{display:none}}.d{{display:inline}}}}</style>
+<image class="l" width="128" height="128" xlink:href="data:image/png;base64,{data['light']}"/>
+<image class="d" width="128" height="128" xlink:href="data:image/png;base64,{data['dark']}"/>
+</svg>
+""", encoding='utf-8')
+site_icons()
 
 EMAIL = 'jingrong.guan@u.northwestern.edu'
 ARXIV = 'https://arxiv.org/abs/2610.33419'
@@ -140,7 +165,10 @@ def page(slug, label, active, body, side=False, cite=False, geom=False, note=Fal
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://jingrongguan.goatcounter.com; font-src 'self'; connect-src https://jingrongguan.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>{title}</title>
-<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" href="assets/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="assets/favicon-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="assets/favicon-dark.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script src="assets/site.js"></script>
 <script data-goatcounter="https://jingrongguan.goatcounter.com/count" async src="assets/goatcounter.js"></script>
