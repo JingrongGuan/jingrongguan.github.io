@@ -9,6 +9,17 @@
   if (history.state?.appearance) theme=history.state.appearance;
   root.dataset.theme = theme;
   const local = location.protocol === 'file:';
+  // The tab icon follows the system's light or dark setting. Browsers differ in honouring the media query inside
+  // favicon.svg or on <link media>, so the matching PNG is set here, and set again when the setting changes.
+  const darkOS = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  const setIcon = () => {
+    const href = 'assets/favicon-' + (darkOS && darkOS.matches ? 'dark' : 'light') + '.png';
+    document.querySelectorAll('link[rel~="icon"]').forEach(l => l.remove());
+    const l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/png'; l.href = href;
+    document.head.appendChild(l);
+  };
+  setIcon();
+  if (darkOS) (darkOS.addEventListener ? darkOS.addEventListener('change', setIcon) : darkOS.addListener(setIcon));
   document.addEventListener('DOMContentLoaded', () => {
     const $ = id => document.getElementById(id);
     // The pages link to clean addresses ("research", "./"), which GitHub Pages serves; on disk, point them at the files.
