@@ -619,7 +619,7 @@ catalog = '' if not SHOW_NOTES else ''.join(f'''<section class="subject"><h2>{na
 if not SHOW_NOTES:   # remove pages of an earlier build, so nothing links to or serves them
     for slug in ['notes']+order: (SITE/(slug+'.html')).unlink(missing_ok=True)
 if SHOW_NOTES: page('notes','Notes','Notes',f'''<h1>Notes</h1>
-  <p class="notes-intro">Notes I have kept over the years of learning, mostly on the mathematical foundations.</p>
+  <p class="notes-intro">Notes on what I have learned over the years and what I am still learning, mostly on the mathematical foundations.</p>
   {catalog}''')
 
 for i,slug in enumerate(order if SHOW_NOTES else []):
